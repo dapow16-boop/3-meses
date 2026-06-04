@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 3 Meses, Honey ❤</title>
+    <style>
+        /* Variables para cambiar los colores rápido si quieres */
+        :root {
+            --color-fondo: #fff5f5;
+            --color-primario: #ff4d6d;
+            --color-secundario: #ff758f;
+            --color-texto: #4a4a4a;
+            --fuente-titulos: 'Georgia', serif;
+            --fuente-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--color-fondo);
+            font-family: var(--fuente-base);
+            color: var(--color-texto);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            margin: 30px 0;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        header h1 {
+            font-family: var(--fuente-titulos);
+            font-size: 2.5rem;
+            color: var(--color-primario);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: var(--color-secundario);
+            font-weight: 500;
+        }
+
+        /* Contenedor del Slider de Fotos */
+        .slider-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.2);
+            margin-bottom: 40px;
+            animation: fadeIn 1.5s ease-out;
+        }
+
+        .slides {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #eaeaea;
+        }
+
+        .slide.active {
+            opacity: 1;
+        }
+
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Esto hace que la foto se adapte sin deformarse */
+        }
+
+        /* Botones del Slider */
+        .btn-slider {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.7);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            color: var(--color-primario);
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            z-index: 10;
+        }
+
+        .btn-slider:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .btn-prev { left: 15px; }
+        .btn-next { right: 15px; }
+
+        /* Sección de las Razones */
+        .razones-container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .razones-container h2 {
+            font-family: var(--fuente-titulos);
+            color: var(--color-primario);
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        #texto-razon {
+            font-size: 1.15rem;
+            line-height: 1.6;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-weight: 500;
+            color: #555;
+            transition: opacity 0.3s ease;
+        }
+
+        .btn-razon {
+            background-color: var(--color-primario);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(217, 4, 41, 0.3);
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn-razon:hover {
+            background-color: var(--color-secundario);
+            transform: scale(1.05);
+        }
+
+        /* Animaciones CSS */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Corazones flotantes de fondo opcionales */
+        .corazon-bg {
+            position: fixed;
+            color: rgba(255, 77, 109, 0.1);
+            font-size: 2rem;
+            pointer-events: none;
+            z-index: -1;
+            animation: flotar 6s infinite linear;
+        }
+
+        @keyframes flotar {
+            0% { transform: translateY(10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>3 Meses</h1>
+        <p>Pero infinitas razones para amarte... ❤</p>
+    </header>
+
+    <div class="slider-container">
+        <button class="btn-slider btn-prev" onclick="cambiarSlide(-1)">&#10094;</button>
+        <div class="slides">
+            <div class="slide active">
+                <img src="foto1.jpg" alt="tu amas el cafe y yo te amo a ti">
+            </div>
+            <div class="slide">
+                <img src="foto2.jpg" alt="ain imaginar lo que seriamos juntos">
+            </div>
+            <div class="slide">
+                <img src="foto3.jpg" alt="¿puedo ser tu novio?">
+            </div>
+            <div class="slide">
+                <img src="foto4.jpg" alt="zoo date">
+            </div>
+        </div>
+        <button class="btn-slider btn-next" onclick="cambiarSlide(1)">&#10095;</button>
+    </div>
+
+    <div class="razones-container">
+        <h2>Una razón más... ✨</h2>
+        <div id="texto-razon">Haz clic abajo para descubrir por qué me encantas tanto.</div>
+        <button class="btn-razon" onclick="mostrarSiguienteRazon()">Ver otra razón</button>
+    </div>
+
+    <script>
+        // --- LOGICA DEL SLIDER DE FOTOS ---
+        let indexSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+
+        function mostrarSlide(n) {
+            slides[indexSlide].classList.remove('active');
+            indexSlide = (n + slides.length) % slides.length; // Ciclo infinito
+            slides[indexSlide].classList.add('active');
+        }
+
+        function cambiarSlide(direccion) {
+            mostrarSlide(indexSlide + direccion);
+        }
+
+        // Autoavance cada 4 segundos
+        let autoSlide = setInterval(() => cambiarSlide(1), 4000);
+
+        // Resetear el temporizador si el usuario hace clic manual
+        function cambiarSlide(direccion) {
+            clearInterval(autoSlide);
+            mostrarSlide(indexSlide + direccion);
+            autoSlide = setInterval(() => cambiarSlide(1), 4000);
+        }
+
+
+        // --- LOGICA DE LAS INFINITAS RAZONES ---
+        // Aquí puedes explayarte y meter todas las razones que quieras
+        const razones = [
+            "Por la forma tan bonita en la que me miran tus ojitos.",
+            "porque eres mi mafalda",
+            "Porque no importa que tan dificil sea mi dia, ver tu carita me hace feliz",
+            "porque siempre tendras razon aunque yo tenga la razon",
+            "eres mi honey, endulzas mi alma",
+            "siempre seras mi viejita, o mi niña con sueño",
+            "Porque cada momento a tu lado, por más simple que sea, se vuelve inolvidable.",
+            "Por tu sonrisa, que tiene el superpoder de quitarme cualquier estrés.",
+            "Porque sin importar donde estemos, contigo me siento bien.",
+            "Por tu apoyo incondicional y la paz que me transmites cada día.",
+            "Porque me encantas de pie a cabeza y en todo tu ser.",
+            "Por nuestras risas compartidas y la complicidad única que tenemos.",
+            "¡Y porque tres meses son apenas el inicio de todo lo que quiero vivir contigo!"
+        ];
+
+        let indexRazon = -1;
+
+        function mostrarSiguienteRazon() {
+            const textoContenedor = document.getElementById('texto-razon');
+            
+            // Efecto de desvanecimiento rápido al cambiar el texto
+            textoContenedor.style.opacity = 0;
+            
+            setTimeout(() => {
+                // Avanzar en la lista de razones de forma secuencial o aleatoria. Aquí va secuencial:
+                indexRazon = (indexRazon + 1) % razones.length;
+                textoContenedor.innerText = razones[indexRazon];
+                textoContenedor.style.opacity = 1;
+            }, 250);
+        }
+
+
+        // --- EFECTO EXTRA: Generador de corazones flotantes de fondo ---
+        function crearCorazon() {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon-bg');
+            corazon.innerText = '❤';
+            corazon.style.left = Math.random() * 100 + 'vw';
+            corazon.style.animationDuration = Math.random() * 3 + 3 + 's'; // Entre 3 y 6 segundos
+            corazon.style.fontSize = Math.random() * 1.5 + 1 + 'rem';
+            
+            document.body.appendChild(corazon);
+            
+            setTimeout(() => {
+                corazon.remove();
+            }, 6000);
+        }
+
+        // Genera un corazón en el fondo cada 800ms
+        setInterval(crearCorazon, 800);
+    </script>
+</body>
+</html>
